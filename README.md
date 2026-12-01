@@ -33,7 +33,7 @@
 - 电脑端和手机端看同一条对话，按队友分开线程
 - 手机用六位配对码或扫码连接，配对窗口两分钟有效、用一次作废
 - 高危动作生成确认卡片推送到手机，可同意、拒绝或直接回答改写这一步
-- 手机可请求中断当前一轮；两3类动作点过「始终允许」后按「队友 × 动作类别」记忆放行
+- 手机可请求中断当前一轮；需要确认的动作点过「始终允许」后按「队友 × 动作类别」记忆放行
 - 回复里的表格按网格显示；手机或电脑都可以断开这台设备
 
 ## 系统架构
@@ -103,8 +103,8 @@ flowchart LR
 
 | 文件 | 用在哪里 |
 | --- | --- |
-| [lianban-setup-0.1.127.exe](https://github.com/Toni-cs/lianban/releases/download/v0.1.127/lianban-setup-0.1.127.exe)（244.9 MB，发布页单文件） | Windows 桌面端。双击安装，第一次打开系统可能提示发布者未知。备用：仓库内三卷分装（[release-assets/](release-assets/)），合并后与原包逐字节一致——`copy /b lianban-setup-0.1.127.exe.part1+lianban-setup-0.1.127.exe.part2+lianban-setup-0.1.127.exe.part3 lianban-setup-0.1.127.exe` |
-| [lianban-1.0.0.hap](https://github.com/Toni-cs/lianban/releases/download/v0.1.127/lianban-1.0.0.hap) | 鸿蒙客户端。调试签名，用 DevEco 预览器安装；真机要先把设备标识写进描述文件再重新签名（材料见 `harmony/sign/`）。 |
+| [lianban-windows-setup.exe](https://github.com/Toni-cs/lianban/releases/download/v0.1.127/lianban-windows-setup.exe)（244.9 MB，发布页单文件） | Windows 桌面端。双击安装，第一次打开系统可能提示发布者未知。备用：仓库内三卷分装（[release-assets/](release-assets/)），合并后与原包逐字节一致——`copy /b lianban-setup-0.1.127.exe.part1+lianban-setup-0.1.127.exe.part2+lianban-setup-0.1.127.exe.part3 lianban-setup-0.1.127.exe` |
+| [lianban-harmony.hap](https://github.com/Toni-cs/lianban/releases/download/v0.1.127/lianban-harmony.hap) | 鸿蒙客户端。调试签名，用 DevEco 预览器安装；真机要先把设备标识写进描述文件再重新签名（材料见 `harmony/sign/`）。 |
 
 ### 跑 Python 服务端
 
@@ -131,7 +131,7 @@ python -m lianban
 | `COMPUTER_DIR` | 电脑工作区。默认 `data/computer` |
 | `HOST` / `PORT` | 监听地址与端口。代码默认 `0.0.0.0:8814` |
 
-`.env.example` 里写的是 `PORT=8787`，和代码默认的 `8814` 不一致。照抄示例的话服务会起在 `8787`，手机那边要跟着改端口；想保持 `8814` 就把这行删掉或改掉。
+`.env.example` 的 `PORT` 与代码默认值一致（`8814`），照抄示例即可。
 
 ### 手机连电脑
 
