@@ -1,0 +1,23 @@
+# .codeartsdoer 内部忽略规则
+# 说明：外层仓库 .gitignore:21 已整体忽略 .codeartsdoer/；
+# 本文件作用于工具把本目录当作独立工作区快照/同步的场景。
+
+# ---- 易变运行状态：不快照 ----
+cache.properties
+mem-exp-config.json
+package.json
+package-lock.json
+node_modules/
+temp/
+*.log
+*.lock
+*.tmp
+
+# mcp/mcp_settings.json 可能含凭据，不快照
+mcp/
+
+# ---- 持久知识：保留 ----
+# AGENTS.md
+# rule/
+# skills/
+# agents/

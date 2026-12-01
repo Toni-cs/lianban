@@ -1,0 +1,4 @@
+zhilian-desktop-dev=true
+lianban-server-deploy=true
+lianban-release-pipeline=true
+lianban-brand-and-format-guard=true
