@@ -103,7 +103,7 @@ flowchart LR
 
 | 文件 | 用在哪里 |
 | --- | --- |
-| [lianban-windows-setup.exe](https://github.com/Toni-cs/lianban/releases/download/v0.1.127/lianban-windows-setup.exe)（244.9 MB，发布页单文件） | Windows 桌面端。双击安装，第一次打开系统可能提示发布者未知。备用：仓库内三卷分装（[release-assets/](release-assets/)），合并后与原包逐字节一致——`copy /b lianban-setup-0.1.127.exe.part1+lianban-setup-0.1.127.exe.part2+lianban-setup-0.1.127.exe.part3 lianban-setup-0.1.127.exe` |
+| [lianban-windows-setup.exe](https://github.com/Toni-cs/lianban/releases/download/v0.1.127/lianban-windows-setup.exe)（245.7 MB，发布页单文件） | Windows 桌面端。双击安装，第一次打开系统可能提示发布者未知。备用：仓库内三卷分装（[release-assets/](release-assets/)），合并后与原包逐字节一致——`copy /b lianban-setup-0.1.127.exe.part1+lianban-setup-0.1.127.exe.part2+lianban-setup-0.1.127.exe.part3 lianban-setup-0.1.127.exe` |
 | [lianban-harmony.hap](https://github.com/Toni-cs/lianban/releases/download/v0.1.127/lianban-harmony.hap) | 鸿蒙客户端。调试签名，用 DevEco 预览器安装；真机要先把设备标识写进描述文件再重新签名（材料见 `harmony/sign/`）。 |
 
 ### 跑 Python 服务端
