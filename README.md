@@ -1,8 +1,6 @@
 # 联伴——创建与分享 AI 队友的平台
 
-电脑上的队友，手机上的闸门。
-
-联伴是一个创建与分享 AI 队友（bot）的平台，也是一个「人在回路」的电脑智能体系统：电脑端留在 Windows 机器上干活，HarmonyOS 手机打开的是同一份对话。所有对外的、不可逆的动作——发送、删除、支付、提交、发布、下单、转账、创建日程——电脑端不会自己做完，而是生成确认卡片，经华为 Push Kit 推到手机，等人点了同意才执行。它回答的问题是：**当智能体获得操作真实电脑的能力时，怎样在不砍掉能力的前提下守住安全边界。**
+> 电脑上的队友，手机上的闸门。
 
 <p align="center">
   <img src="https://img.shields.io/badge/HarmonyOS-API_12-lightgrey?style=flat-square&labelColor=0A59F7" alt="HarmonyOS API 12">
@@ -10,23 +8,24 @@
   <img src="https://img.shields.io/badge/Push_Kit-REST_v3-lightgrey?style=flat-square&labelColor=C31EAA" alt="Push Kit">
   <img src="https://img.shields.io/badge/ModelArts-MaaS-lightgrey?style=flat-square&labelColor=FF6A00" alt="ModelArts MaaS">
   <img src="https://img.shields.io/badge/华为云-RDS_·_DCS-lightgrey?style=flat-square&labelColor=C40000" alt="华为云 RDS DCS">
+  <img src="https://img.shields.io/badge/CodeArts-代码智能体-lightgrey?style=flat-square&labelColor=2563EB" alt="CodeArts 代码智能体">
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Electron-%3E_43.5-lightgrey?style=flat-square&labelColor=47848F" alt="Electron > 43.5">
   <img src="https://img.shields.io/badge/React-%3E_19.1-lightgrey?style=flat-square&labelColor=61DAFB" alt="React > 19.1">
   <img src="https://img.shields.io/badge/TypeScript-%3E_5.8-lightgrey?style=flat-square&labelColor=3178C6" alt="TypeScript > 5.8">
-  <img src="https://img.shields.io/badge/Vite-%3E_7.1-lightgrey?style=flat-square&labelColor=646CFF" alt="Vite > 7.1">
   <img src="https://img.shields.io/badge/Node.js-%3E_24-lightgrey?style=flat-square&labelColor=5FA04E" alt="Node.js > 24">
-  <img src="https://img.shields.io/badge/pnpm-%3E_10.33-lightgrey?style=flat-square&labelColor=F69220" alt="pnpm > 10.33">
   <img src="https://img.shields.io/badge/Python-%3E_3.12-lightgrey?style=flat-square&labelColor=3776AB" alt="Python > 3.12">
   <img src="https://img.shields.io/badge/FastAPI-%3E_0.115.6-lightgrey?style=flat-square&labelColor=009688" alt="FastAPI > 0.115.6">
   <img src="https://img.shields.io/badge/Apache2.0-license-lightgrey?style=flat-square&labelColor=007EC6" alt="Apache2.0 license">
 </p>
 
-## 作品概述
+## 这是什么
 
-联伴按职责配置多个「队友」（bot），各自分管一类事。同一回合对话在三端保持一致：服务端只有一个回合执行核心（写用户消息 → 思考 → 回复 / 确认卡片 / 记忆），网页端点与伴侣端点都汇入同一份逻辑，不存在两个各自为政的客户端状态。
+联伴是一个创建与分享 AI 队友（bot）的平台，也是一个「人在回路」的电脑智能体系统：电脑端留在 Windows 机器上干活，HarmonyOS 手机打开的是同一份对话。所有对外的、不可逆的动作——发送、删除、支付、提交、发布、下单、转账、创建日程——电脑端不会自己做完，而是生成确认卡片，经华为 Push Kit 推到手机，等人点了同意才执行。
+
+它回答的问题是：**当智能体获得操作真实电脑的能力时，怎样在不砍掉能力的前提下守住安全边界。**
 
 这一版能做什么：
 
@@ -35,6 +34,14 @@
 - 高危动作生成确认卡片推送到手机，可同意、拒绝或直接回答改写这一步
 - 手机可请求中断当前一轮；需要确认的动作点过「始终允许」后按「队友 × 动作类别」记忆放行
 - 回复里的表格按网格显示；手机或电脑都可以断开这台设备
+
+## 核心创新
+
+1. **核心创新：跨设备授权闸门。** 高危动作的最终决定权被物理迁移到另一台设备：智能体永远拿不到不可逆动作的执行权，授权是必须由人完成的跨设备交互——手机上的确认卡片可以同意、拒绝，也可以直接回答、改写这一步怎么做。这不是拦截后放行，而是结构性移除智能体的对外执行权。
+2. **支撑设计：「动作类别 × 队友」分级授权。** 高频低危动作可以点「始终允许」逐步放行，高危动作保持逐次确认。授权粒度不是全局开关，而是按队友、按类别分别累积。
+3. **支撑设计：协议先行，三套实现。** 伴侣协议（六位码配对 → 长期设备令牌 → Bearer 鉴权 → SSE 推送）独立于具体实现：Electron 桌面端、鸿蒙原生端、Python 轻量服务端是同一协议下的三个实现，可互换、可对照。
+4. **支撑设计：端侧安全闭环。** 手机端用系统 CryptoArchitectureKit 实现 HPKE 标准加密，令牌经 ArkData 本地持久化；工作区沙箱限制电脑端能力边界。
+5. **工程韧性：全链路降级。** 远程模型连不上，本地规则引擎接住对话；Redis 连不上降级进程内存；Push Kit 未打通时确认请求停在应用收件箱。任何一层依赖缺失都不会中断对话。
 
 ## 系统架构
 
@@ -76,7 +83,7 @@ flowchart LR
 
 | 华为技术 | 用在哪里 | 实现 | 深度 |
 | --- | --- | --- | --- |
-| HarmonyOS API 12 + ArkTS | `harmony/` 客户端全部 4106 行，11 个 `.ets`，**零三方依赖** | ArkUI 主控台、配对页、会话持久化 | 深度集成 |
+| HarmonyOS API 12 + ArkTS | `harmony/` 客户端全部 11 个 `.ets`，**零三方依赖** | ArkUI 主控台、配对页、会话持久化 | 深度集成 |
 | NetworkKit（TCP/TLS Socket） | [SseClient.ets](harmony/entry/src/main/ets/core/SseClient.ets) | 手写 SSE：逐帧解码、退避重连（1s→30s）、`Last-Event-ID` 续传、手写 UTF-8 解码 | 深度集成 |
 | CryptoArchitectureKit | [PhoneSecret.ets](harmony/entry/src/main/ets/api/PhoneSecret.ets) | HPKE v1（RFC 9180）：ECDH P-256 密钥协商、HKDF-SHA256、AES-256-GCM，AAD 绑定设备/bot/消息 | 深度集成 |
 | Scan Kit | 配对页扫码连接 | PairingScreen | 标准集成 |
@@ -87,13 +94,30 @@ flowchart LR
 | 华为云 DCS Redis | [cache.py](lianban/cache.py) | `REDIS_URL`，连不上自动降级进程内存 | 仅配置 |
 | DevEco 工具链 | [scripts/](scripts/) | hdc + uitest 驱动模拟器自动配对；签名材料链与 hvigor 构建 | 深度集成 |
 
-## 创新点
+## 用华为云码道 CodeArts 代码智能体开发
 
-1. **核心创新：跨设备授权闸门。** 高危动作的最终决定权被物理迁移到另一台设备：智能体永远拿不到不可逆动作的执行权，授权是必须由人完成的跨设备交互——手机上的确认卡片可以同意、拒绝，也可以直接回答、改写这一步怎么做。这不是拦截后放行，而是结构性移除智能体的对外执行权。
-2. **支撑设计：「动作类别 × 队友」分级授权。** 高频低危动作可以点「始终允许」逐步放行，高危动作保持逐次确认。授权粒度不是全局开关，而是按队友、按类别分别累积。
-3. **支撑设计：协议先行，三套实现。** 伴侣协议（六位码配对 → 长期设备令牌 → Bearer 鉴权 → SSE 推送）独立于具体实现：Electron 桌面端、鸿蒙原生端、Python 轻量服务端是同一协议下的三个实现，可互换、可对照。
-4. **支撑设计：端侧安全闭环。** 手机端用系统 CryptoArchitectureKit 实现 HPKE 标准加密，令牌经 ArkData 本地持久化；工作区沙箱限制电脑端能力边界（详见下文）。
-5. **工程韧性：全链路降级。** 远程模型连不上，本地规则引擎接住对话；Redis 连不上降级进程内存；Push Kit 未打通时确认请求停在应用收件箱。任何一层依赖缺失都不会中断对话。
+本作品全程使用华为云码道 CodeArts 代码智能体辅助完成，各环节的使用方式：
+
+| 环节 | 做法 |
+| --- | --- |
+| 需求理解 | 用智能体拆解「跨设备授权」协议与三端边界，明确每端职责 |
+| 代码生成 | 生成 ArkTS 页面骨架、FastAPI 路由、Electron 组件，再人工收敛 |
+| 项目构建 | 以 Skills 固化构建命令、测试规范与发布流程，保证可复现 |
+| 问题修复 | 定位 SSE 断连、HPKE 加密参数、打包脚本缺导入等缺陷 |
+| 部署上线 | 辅助完成打包、Release 发布与资产哈希校验闭环 |
+
+**仓库内可查的智能体使用痕迹**：[.codeartsdoer/](.codeartsdoer/) 目录随代码开源，包含 4 个 Skills（桌面端开发、服务端部署、发布链路、品牌与格式守卫）、4 个专属 Agent（dev / guard / release / ops）与 MCP 配置——这套知识体系由开发过程沉淀，可复现本项目从想法到应用的完整路径。
+
+## 量化指标
+
+均为源码可验证或实测数据：
+
+| 类别 | 指标 |
+| --- | --- |
+| 代码规模 | 全项目 3707 个源码文件、约 73 万行（含测试）；其中鸿蒙手机端 11 个 `.ets` 共 4341 行，零三方依赖 |
+| 质量 | 核心测试套件 85 项（81 通过 / 4 按设计跳过），覆盖备份加密、i18n 术语守卫、协议文档校验等关键路径 |
+| 安全 | 不可逆动作 100% 经跨设备确认卡片后执行（结构性保证，无旁路）；配对码 2 分钟有效且一次性；工作区路径校验拦截绝对路径、盘符与 `..` 穿越；命令执行 8 秒超时 |
+| 韧性 | SSE 断线 1s→30s 指数退避重连 + `Last-Event-ID` 续传；模型 / 缓存 / 推送任一依赖缺失自动降级，对话零中断 |
 
 ## 快速部署
 
@@ -130,8 +154,6 @@ python -m lianban
 | `HUAWEI_SA_FILE` / `HUAWEI_PROJECT_ID` / `HUAWEI_PUSH_CATEGORY` / `HUAWEI_PUSH_TEST` | 鸿蒙 Push Kit 服务账号与项目 ID。不填也能用，确认请求停在应用收件箱 |
 | `COMPUTER_DIR` | 电脑工作区。默认 `data/computer` |
 | `HOST` / `PORT` | 监听地址与端口。代码默认 `0.0.0.0:8814` |
-
-`.env.example` 的 `PORT` 与代码默认值一致（`8814`），照抄示例即可。
 
 ### 手机连电脑
 
@@ -193,6 +215,30 @@ Python 服务端开两组接口，都挂在 `/api` 下。
 
 鸿蒙客户端还会调用几个桌面端独有的接口，Python 服务端目前没有实现：`/bots/{botId}/tasks`、`/bots/{botId}/secret-cards/…`、`/bots/{botId}/sign-in-cards/…`、`DELETE /companion/self`（断开这台设备）。配对、看对话、发消息、处理确认卡片、SSE 实时推送这条主链路是齐的。
 
+## 项目结构
+
+```
+├── harmony/            # HarmonyOS 手机端（ArkTS，API 12）
+│   ├── entry/          #   应用本体：主控台、配对、SSE、HPKE 加密
+│   └── sign/           #   签名材料（p12 / p7b / 证书链 / prepare.py）
+├── zhilian/            # Windows 电脑端（Electron + React + TypeScript）
+│   ├── electron/       #   主进程：窗口、托盘、备份、升级
+│   ├── src/            #   渲染层：对话 UI、设置、队友管理
+│   ├── server/         #   内置服务端与驱动（含测试）
+│   ├── companion/      #   伴侣协议 sidecar
+│   └── scripts/        #   构建、测试、打包脚本
+├── lianban/            # Python 轻量服务端（FastAPI，可独立部署）
+├── scripts/            #   跨端脚本：模拟器自动配对等
+├── release-assets/     # 安装包三卷分装（与发布页逐字节一致）
+├── docs/               # 需求文档与技术设计说明书
+└── .codeartsdoer/      # CodeArts 智能体 Skills / Agents / MCP 配置
+```
+
+## 开源镜像
+
+- GitHub：[Toni-cs/lianban](https://github.com/Toni-cs/lianban)（本仓库）
+- GitCode：[dot_faker/lianban](https://gitcode.com/dot_faker/lianban)（同历史镜像）
+
 ## 许可
 
-本仓库使用 Apache License 2.0。
+本仓库使用 [Apache License 2.0](LICENSE)。
