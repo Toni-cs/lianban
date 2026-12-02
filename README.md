@@ -1,6 +1,14 @@
-# 联伴——创建与分享 AI 队友的平台
+<div align="center">
 
-> 电脑上的队友，手机上的闸门。
+# 联伴 · Lianban
+
+**创建与分享 AI 队友的平台**
+
+*让每个人都养得起一支真正干活的 AI 队伍——它在你电脑上做事，决定权在你手机里。*
+
+[快速部署](#-快速部署) · [核心创新](#核心创新) · [系统架构](#系统架构) · [华为技术](#华为技术使用清单) · [CodeArts 开发](#用华为云码道-codearts-代码智能体开发)
+
+</div>
 
 <p align="center">
   <img src="https://img.shields.io/badge/HarmonyOS-API_12-lightgrey?style=flat-square&labelColor=0A59F7" alt="HarmonyOS API 12">
@@ -9,39 +17,47 @@
   <img src="https://img.shields.io/badge/ModelArts-MaaS-lightgrey?style=flat-square&labelColor=FF6A00" alt="ModelArts MaaS">
   <img src="https://img.shields.io/badge/华为云-RDS_·_DCS-lightgrey?style=flat-square&labelColor=C40000" alt="华为云 RDS DCS">
   <img src="https://img.shields.io/badge/CodeArts-代码智能体-lightgrey?style=flat-square&labelColor=2563EB" alt="CodeArts 代码智能体">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Electron-%3E_43.5-lightgrey?style=flat-square&labelColor=47848F" alt="Electron > 43.5">
-  <img src="https://img.shields.io/badge/React-%3E_19.1-lightgrey?style=flat-square&labelColor=61DAFB" alt="React > 19.1">
-  <img src="https://img.shields.io/badge/TypeScript-%3E_5.8-lightgrey?style=flat-square&labelColor=3178C6" alt="TypeScript > 5.8">
-  <img src="https://img.shields.io/badge/Node.js-%3E_24-lightgrey?style=flat-square&labelColor=5FA04E" alt="Node.js > 24">
-  <img src="https://img.shields.io/badge/Python-%3E_3.12-lightgrey?style=flat-square&labelColor=3776AB" alt="Python > 3.12">
-  <img src="https://img.shields.io/badge/FastAPI-%3E_0.115.6-lightgrey?style=flat-square&labelColor=009688" alt="FastAPI > 0.115.6">
   <img src="https://img.shields.io/badge/Apache2.0-license-lightgrey?style=flat-square&labelColor=007EC6" alt="Apache2.0 license">
 </p>
 
-## 这是什么
+---
 
-联伴是一个创建与分享 AI 队友（bot）的平台，也是一个「人在回路」的电脑智能体系统：电脑端留在 Windows 机器上干活，HarmonyOS 手机打开的是同一份对话。所有对外的、不可逆的动作——发送、删除、支付、提交、发布、下单、转账、创建日程——电脑端不会自己做完，而是生成确认卡片，经华为 Push Kit 推到手机，等人点了同意才执行。
+## 为什么是联伴
 
-它回答的问题是：**当智能体获得操作真实电脑的能力时，怎样在不砍掉能力的前提下守住安全边界。**
+AI 智能体正在获得操作真实电脑的能力，而整个行业给出的答案只有两种：**要么把能力关进沙箱，让它什么都干不了；要么赌它不犯错，出事再兜底。**
 
-这一版能做什么：
+联伴给出了第三条路——
 
-- 电脑端和手机端看同一条对话，按队友分开线程
-- 手机用六位配对码或扫码连接，配对窗口两分钟有效、用一次作废
-- 高危动作生成确认卡片推送到手机，可同意、拒绝或直接回答改写这一步
-- 手机可请求中断当前一轮；需要确认的动作点过「始终允许」后按「队友 × 动作类别」记忆放行
-- 回复里的表格按网格显示；手机或电脑都可以断开这台设备
+> **把决定权还给人类，把执行力留给智能体。**
+
+电脑端留在你的 Windows 机器上放手干活：发消息、写文件、跑程序、管日程。而当动作越过了安全线——删除、支付、提交、发布、转账这些**不可逆**的事——它不会自己按下去，而是生成一张确认卡片，经华为 Push Kit 推到你的 HarmonyOS 手机。**你点头，世界才改变；你摇头，它就得重想。**
+
+这不是又一个带审批功能的聊天框。这是一次结构性的权力重构：
+
+| 传统的「安全智能体」 | 联伴 |
+| --- | --- |
+| 提示词约束，可被绕过 | 协议约束，代码层面无旁路 |
+| 同设备弹窗，AI 触手可及 | 跨设备闸门，物理隔离 |
+| 全局开关，一刀切 | 按「队友 × 动作类别」逐级累积授权 |
+| 出错后止损 | 高危动作根本无法自主执行 |
+
+## 平台能力
+
+联伴按职责创建多个「队友」（bot），各自分管一类事；同一回合对话在手机、电脑、网页三端保持一致。这一版交付：
+
+- **多队友协作**——按职责配置的 bot 各管一摊，线程分明
+- **跨设备审批**——确认卡片推到手机，同意、拒绝，或直接回答改写这一步
+- **分级记忆授权**——低危动作点一次「始终允许」，从此顺畅放行；高危动作永远逐次确认
+- **随时打断**——手机可请求中断当前一轮，人在回路不只在审批时
+- **扫码即连**——六位配对码或扫码连接，两分钟有效、用一次作废
 
 ## 核心创新
 
-1. **核心创新：跨设备授权闸门。** 高危动作的最终决定权被物理迁移到另一台设备：智能体永远拿不到不可逆动作的执行权，授权是必须由人完成的跨设备交互——手机上的确认卡片可以同意、拒绝，也可以直接回答、改写这一步怎么做。这不是拦截后放行，而是结构性移除智能体的对外执行权。
-2. **支撑设计：「动作类别 × 队友」分级授权。** 高频低危动作可以点「始终允许」逐步放行，高危动作保持逐次确认。授权粒度不是全局开关，而是按队友、按类别分别累积。
-3. **支撑设计：协议先行，三套实现。** 伴侣协议（六位码配对 → 长期设备令牌 → Bearer 鉴权 → SSE 推送）独立于具体实现：Electron 桌面端、鸿蒙原生端、Python 轻量服务端是同一协议下的三个实现，可互换、可对照。
-4. **支撑设计：端侧安全闭环。** 手机端用系统 CryptoArchitectureKit 实现 HPKE 标准加密，令牌经 ArkData 本地持久化；工作区沙箱限制电脑端能力边界。
-5. **工程韧性：全链路降级。** 远程模型连不上，本地规则引擎接住对话；Redis 连不上降级进程内存；Push Kit 未打通时确认请求停在应用收件箱。任何一层依赖缺失都不会中断对话。
+1. **跨设备授权闸门（核心专利级设计）。** 高危动作的最终决定权被物理迁移到另一台设备：智能体永远拿不到不可逆动作的执行权。这不是拦截后放行，而是**结构性移除**——代码里不存在绕过的路径。
+2. **「动作类别 × 队友」分级授权。** 授权粒度不是全局开关，而是按队友、按类别分别累积——安全与效率第一次不必二选一。
+3. **协议先行，三套实现。** 伴侣协议（六位码配对 → 长期设备令牌 → Bearer 鉴权 → SSE 推送）独立于具体实现：Electron 桌面端、鸿蒙原生端、Python 轻量服务端是同一协议下的三个实现，可互换、可对照。
+4. **端侧安全闭环。** 手机端用系统 CryptoArchitectureKit 实现 HPKE 标准加密，令牌经 ArkData 本地持久化；工作区沙箱限制电脑端能力边界。
+5. **全链路降级。** 远程模型连不上，本地规则引擎接住对话；Redis 连不上降级进程内存；Push Kit 未打通时确认请求停在应用收件箱。任何一层依赖缺失，对话都不会中断。
 
 ## 系统架构
 
@@ -96,7 +112,7 @@ flowchart LR
 
 ## 用华为云码道 CodeArts 代码智能体开发
 
-本作品全程使用华为云码道 CodeArts 代码智能体辅助完成，各环节的使用方式：
+本作品全程使用华为云码道 CodeArts 代码智能体辅助完成：
 
 | 环节 | 做法 |
 | --- | --- |
@@ -106,7 +122,7 @@ flowchart LR
 | 问题修复 | 定位 SSE 断连、HPKE 加密参数、打包脚本缺导入等缺陷 |
 | 部署上线 | 辅助完成打包、Release 发布与资产哈希校验闭环 |
 
-**仓库内可查的智能体使用痕迹**：[.codeartsdoer/](.codeartsdoer/) 目录随代码开源，包含 4 个 Skills（桌面端开发、服务端部署、发布链路、品牌与格式守卫）、4 个专属 Agent（dev / guard / release / ops）与 MCP 配置——这套知识体系由开发过程沉淀，可复现本项目从想法到应用的完整路径。
+**仓库内可查的智能体使用痕迹**：[.codeartsdoer/](.codeartsdoer/) 目录随代码开源——4 个 Skills（桌面端开发、服务端部署、发布链路、品牌与格式守卫）、4 个专属 Agent（dev / guard / release / ops）与 MCP 配置，由开发过程沉淀而成，可复现本项目从想法到应用的完整路径。
 
 ## 量化指标
 
@@ -114,12 +130,12 @@ flowchart LR
 
 | 类别 | 指标 |
 | --- | --- |
-| 代码规模 | 全项目 3707 个源码文件、约 73 万行（含测试）；其中鸿蒙手机端 11 个 `.ets` 共 4341 行，零三方依赖 |
+| 代码规模 | 全项目 3707 个源码文件、约 73 万行（含测试）；鸿蒙手机端 11 个 `.ets` 共 4341 行，零三方依赖 |
 | 质量 | 核心测试套件 85 项（81 通过 / 4 按设计跳过），覆盖备份加密、i18n 术语守卫、协议文档校验等关键路径 |
-| 安全 | 不可逆动作 100% 经跨设备确认卡片后执行（结构性保证，无旁路）；配对码 2 分钟有效且一次性；工作区路径校验拦截绝对路径、盘符与 `..` 穿越；命令执行 8 秒超时 |
+| 安全 | 不可逆动作 100% 经跨设备确认卡片后执行（结构性保证，无旁路）；配对码 2 分钟有效且一次性；路径校验拦截绝对路径、盘符与 `..`；命令执行 8 秒超时 |
 | 韧性 | SSE 断线 1s→30s 指数退避重连 + `Last-Event-ID` 续传；模型 / 缓存 / 推送任一依赖缺失自动降级，对话零中断 |
 
-## 快速部署
+## 🚀 快速部署
 
 三部分可独立部署：鸿蒙手机端、Windows 电脑端、Python 服务端。手机默认连电脑端（8810），也可以改连 Python 服务端（8814）。
 
@@ -176,7 +192,7 @@ python -m lianban.pair
 
 两个脚本都靠 `hdc` 驱动模拟器界面，`HDC` 路径和落盘位置写在脚本开头，换机器要改。
 
-## 电脑端能做什么
+## 安全边界
 
 队友只能在工作区里动手，路径校验挡掉绝对路径、盘符和 `..`，出不了工作区。
 
@@ -211,9 +227,12 @@ Python 服务端开两组接口，都挂在 `/api` 下。
 
 旧网页端点（`web/` 用，设计上不带鉴权）：`/bots`、`/bots/{botId}/messages`、`/bots/{botId}/memories`、`/approvals`、`/approvals/{id}/decision`、`/app/register`、`/app/devices`、`/app/inbox`、`/computer`、`/computer/file`、`/health`。
 
-### 功能边界
+<details>
+<summary><strong>功能边界（鸿蒙客户端独有接口）</strong></summary>
 
 鸿蒙客户端还会调用几个桌面端独有的接口，Python 服务端目前没有实现：`/bots/{botId}/tasks`、`/bots/{botId}/secret-cards/…`、`/bots/{botId}/sign-in-cards/…`、`DELETE /companion/self`（断开这台设备）。配对、看对话、发消息、处理确认卡片、SSE 实时推送这条主链路是齐的。
+
+</details>
 
 ## 项目结构
 
@@ -242,3 +261,11 @@ Python 服务端开两组接口，都挂在 `/api` 下。
 ## 许可
 
 本仓库使用 [Apache License 2.0](LICENSE)。
+
+---
+
+<div align="center">
+
+**联伴 · Lianban** —— 执行力交给智能体，决定权留给人类。
+
+</div>
